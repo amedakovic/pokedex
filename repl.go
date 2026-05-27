@@ -3,11 +3,28 @@ package main
 import (
 	"bufio"
 	"fmt"
+	pokeapi "github.com/amedakovic/pokecli/internal"
 	"os"
 	"strings"
 )
 
-func startRepl() {
+type config struct {
+	pokeapiClient pokeapi.Client
+	previous      *string
+	next          *string
+}
+
+type mapCommand struct {
+	Count    int     `json:"count"`
+	Next     *string `json:"next"`
+	Previous *string `json:"previous"`
+	Results  []struct {
+		Name string `json:"name"`
+		URL  string `json:"url"`
+	} `json:"results"`
+}
+
+func startRepl(config *config) {
 	commands := getCommands()
 	scanner := bufio.NewScanner(os.Stdin)
 	for {
@@ -19,7 +36,7 @@ func startRepl() {
 		}
 		command, exists := commands[userCommand[0]]
 		if exists {
-			err := command.callback()
+			err := command.callback(config)
 			if err != nil {
 				fmt.Println(err)
 			}
@@ -32,13 +49,13 @@ func cleanInput(text string) []string {
 	return splitText
 }
 
-func commandExit() error {
+func commandExit(cfg *config) error {
 	fmt.Println("Closing the Pokedex... Goodbye!")
 	os.Exit(0)
 	return nil
 }
 
-func commandHelp() error {
+func commandHelp(cfg *config) error {
 	commands := getCommands()
 	fmt.Println("Welcome to the Pokedex!")
 	fmt.Println("Usage:")
@@ -58,6 +75,16 @@ func getCommands() map[string]cliCommand {
 			name:        "exit",
 			description: "Exit the Pokedex",
 			callback:    commandExit,
+		},
+		"map": {
+			name:        "map",
+			description: "Get location of the next 20 locations",
+			callback:    commandMapf,
+		},
+		"mapb": {
+			name:        "mapb",
+			description: "Get location of the last 20 locations",
+			callback:    commandMapb,
 		},
 	}
 }
