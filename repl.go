@@ -3,7 +3,7 @@ package main
 import (
 	"bufio"
 	"fmt"
-	pokeapi "github.com/amedakovic/pokecli/internal"
+	pokeapi "github.com/amedakovic/pokecli/internal/pokeapi"
 	"os"
 	"strings"
 )

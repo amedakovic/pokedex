@@ -14,9 +14,11 @@ func commandMapf(cfg *config) error {
 	cfg.next = locationsResp.Next
 	cfg.previous = locationsResp.Previous
 
+	fmt.Println("----------------Locations----------------")
 	for _, loc := range locationsResp.Results {
 		fmt.Println(loc.Name)
 	}
+	fmt.Println("----------------.........----------------")
 	return nil
 }
 
@@ -25,16 +27,18 @@ func commandMapb(cfg *config) error {
 		return errors.New("you're on the first page")
 	}
 
-	locationResp, err := cfg.pokeapiClient.ListLocations(cfg.previous)
+	locationsResp, err := cfg.pokeapiClient.ListLocations(cfg.previous)
 	if err != nil {
 		return err
 	}
 
-	cfg.next = locationResp.Next
-	cfg.previous = locationResp.Previous
+	cfg.next = locationsResp.Next
+	cfg.previous = locationsResp.Previous
 
-	for _, loc := range locationResp.Results {
+	fmt.Println("----------------Locations----------------")
+	for _, loc := range locationsResp.Results {
 		fmt.Println(loc.Name)
 	}
+	fmt.Println("----------------.........----------------")
 	return nil
 }
