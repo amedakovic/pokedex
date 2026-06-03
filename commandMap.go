@@ -5,7 +5,7 @@ import (
 	"fmt"
 )
 
-func commandMapf(cfg *config) error {
+func commandMapf(cfg *config, _ string) error {
 	locationsResp, err := cfg.pokeapiClient.ListLocations(cfg.next)
 	if err != nil {
 		return err
@@ -18,11 +18,11 @@ func commandMapf(cfg *config) error {
 	for _, loc := range locationsResp.Results {
 		fmt.Println(loc.Name)
 	}
-	fmt.Println("----------------.........----------------")
+	fmt.Println("-----------------------------------------")
 	return nil
 }
 
-func commandMapb(cfg *config) error {
+func commandMapb(cfg *config, _ string) error {
 	if cfg.previous == nil {
 		return errors.New("you're on the first page")
 	}
@@ -39,6 +39,6 @@ func commandMapb(cfg *config) error {
 	for _, loc := range locationsResp.Results {
 		fmt.Println(loc.Name)
 	}
-	fmt.Println("----------------.........----------------")
+	fmt.Println("-----------------------------------------")
 	return nil
 }

@@ -30,13 +30,17 @@ func startRepl(config *config) {
 	for {
 		fmt.Print("Pokedex > ")
 		scanner.Scan()
-		userCommand := cleanInput(scanner.Text())
-		if len(userCommand) <= 0 {
+		userInput := cleanInput(scanner.Text())
+		if len(userInput) <= 0 {
 			continue
 		}
-		command, exists := commands[userCommand[0]]
+		command, exists := commands[userInput[0]]
 		if exists {
-			err := command.callback(config)
+			userString := ""
+			if len(userInput) >= 2 {
+				userString = userInput[1]
+			}
+			err := command.callback(config, userString)
 			if err != nil {
 				fmt.Println(err)
 			}
@@ -49,13 +53,13 @@ func cleanInput(text string) []string {
 	return splitText
 }
 
-func commandExit(cfg *config) error {
+func commandExit(cfg *config, _ string) error {
 	fmt.Println("Closing the Pokedex... Goodbye!")
 	os.Exit(0)
 	return nil
 }
 
-func commandHelp(cfg *config) error {
+func commandHelp(cfg *config, _ string) error {
 	commands := getCommands()
 	fmt.Println("Welcome to the Pokedex!")
 	fmt.Println("Usage:")
@@ -85,6 +89,11 @@ func getCommands() map[string]cliCommand {
 			name:        "mapb",
 			description: "Get location of the last 20 locations",
 			callback:    commandMapb,
+		},
+		"explore": {
+			name:        "explore",
+			description: "Get a list of pokemon at the location",
+			callback:    commandExplore,
 		},
 	}
 }
