@@ -14,7 +14,6 @@ func commandCatch(cfg *config, pokemon string) error {
 
 	catchThreshold := max(0, min(pokemonInfo.BaseExperience, 400))
 	catch := rand.Intn(400)
-	fmt.Printf("catch chance %d - catch try %d\n", catchThreshold, catch)
 	if catch < catchThreshold {
 		fmt.Printf("%s escaped!\n", pokemon)
 	} else {
